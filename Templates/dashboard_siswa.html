@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Siswa | PPDB Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pas.css') }}">
+    {% block style %}
+    {% endblock %}
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">🎓 PPDB Siswa</div>
+        <a href="{{ url_for('siswa') }}" >
+            <i class="bi bi-house-door me-2"></i>Dashboard
+        </a>
+        <a href="{{ url_for('profil_siswa') }}">
+            <i class="bi bi-person-lines-fill me-2"></i>Profil Siswa
+        </a>
+        <a href="{{ url_for('status') }}">
+            <i class="bi bi-journal-text me-2"></i>Status Pendaftaran
+        </a>
+        <a href="{{ url_for('pengumuman') }}" >
+            <i class="bi bi-envelope-check me-2"></i>Pengumuman
+        </a>
+        <div class="logout-btn">
+            <button id="logoutBtn">
+                <i class="bi bi-box-arrow-right me-2"></i>Keluar
+            </button>
+        </div>
+    </div>
+{% block content %}
+{% endblock %}
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Fungsi submit form
+        function submitForm() {
+            // Cek apakah form sudah diisi semua
+            const form = document.getElementById('formPendaftaran');
+            const inputs = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value) {
+                    isValid = false;
+                    input.classList.add('is-invalid');
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+            
+            // Cek checkbox
+            const checkbox = document.getElementById('persetujuan');
+            if (!checkbox.checked) {
+                isValid = false;
+                alert('Harap centang persetujuan data');
+                return;
+            }
+            
+            if (isValid) {
+                alert('Pendaftaran berhasil! Data Anda telah disimpan.');
+                
+                // Tutup modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('formPendaftaranModal'));
+                modal.hide();
+                
+                // Reset form
+                form.reset();
+            } else {
+                alert('Harap lengkapi semua field yang wajib diisi (bertanda *)');
+            }
+        }
+
+        // Tombol keluar
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            const confirmLogout = confirm("Apakah Anda yakin ingin keluar?");
+            if (confirmLogout) {
+                window.location.href = "{{url_for('close')}}"; // arahkan ke halaman login
+            }
+        });
+
+        // Mencegah card klik ketika mengklik link di dalam card
+        document.querySelectorAll('.btn-card').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        });
+    </script>
+</body>
+</html>

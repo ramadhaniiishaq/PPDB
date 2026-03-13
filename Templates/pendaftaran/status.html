@@ -1,0 +1,41 @@
+{% extends "dashboard_siswa.html" %}
+{% block title %}Status Pendaftaran{% endblock %}
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+{% block content %}
+   <div class="main-content">
+      <div class="status-card">
+        <div class="status-header">
+          {% if user %}
+          <h3>Status Pendaftaran Anda</h3>
+          <p class="text-muted">Periksa hasil dan progres pendaftaran Anda di bawah ini</p>
+          <!-- Status contoh: ganti class sesuai kondisi -->
+          <div class="status-badge status-proses mt-3">{{ user.status }}</div>
+        </div>
+
+        <div class="status-info">
+          <p><strong>Nama:</strong> {{ user.nama }}</p>
+          <p><strong>NISN:</strong> {{ user.nisn }}</p>
+          <p><strong>Sekolah Asal:</strong> {{ user.sekolah_asal }}</p>
+          <p><strong>Tanggal Pendaftaran:</strong> {{ user.tanggal }}</p>
+          {% if user.status == 'diproses' %}
+           <p><strong>Status Verifikasi:</strong> <span class="text-warning fw-bold">Menunggu Verifikasi</span></p>
+          {% elif user.status == 'selesai' %}
+           <p><strong>Status Verifikasi:</strong> <span class="text-success fw-bold">Diterima</span></p>
+          {% elif user.status == 'lulus' %}
+           <p><strong>Status Verifikasi:</strong> <span class="text-lulus fw-bold">lulus</span></p>
+           {% elif user.status == 'tolak'%}
+           <p><strong>status verifikasi:</strong> <span class="text-danger fw-bold">kamu tidak lulus</span></p>
+          {% endif %}
+        {% else %}
+          <p class="text-muted">Data pendaftaran tidak ditemukan. Pastikan Anda sudah melakukan pendaftaran.</p>
+        {% endif %}
+
+        <div class="info-section">
+          <h5><i class="bi bi-info-circle me-2"></i>Informasi Tambahan</h5>
+          <p>Silakan cek kembali data dan dokumen yang telah Anda unggah. Pastikan semua data sudah benar. Jika sudah diverifikasi oleh panitia, hasil seleksi akan diumumkan melalui menu <strong>Pengumuman</strong>.</p>
+        </div>
+      </div>
+    </div>
+{% endblock %}

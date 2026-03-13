@@ -1,0 +1,44 @@
+{% extends "dashboard_siswa.html" %}
+
+{% block content %}
+    <!-- Main Content -->
+    <div class="main-content">
+      <h3 class="title-section"><i class="bi bi-megaphone-fill me-2"></i>Pengumuman Resmi PPDB</h3>
+        {% if siswa and siswa.status == 'lulus' %}
+      <div class="announcement-card mb-4">
+        <h5>📢 Pengumuman Hasil Tes Masuk</h5>
+        <small>Diposting pada: 15 Oktober 2025</small>
+        <p class="mt-3">Selamat kepada siswa yang telah dinyatakan <strong>LULUS</strong> dalam ujian seleksi PPDB. Silakan melakukan daftar ulang pada tanggal 20–25 Oktober 2025 di sekolah masing-masing.</p>
+        <a href="{{url_for('lulus')}}" class="btn btn-sm btn-primary mt-2"><i class="bi bi-download me-1"></i>Unduh Daftar Lulus</a>
+      </div>
+      {% elif siswa.status == 'diproses'%}
+      <p>masih di proses</p>
+      {% elif siswa.status == 'selesai'%}
+      <p>di terima</p>
+        {% elif siswa.status == 'tolak' %}
+        <p>Anda dinyatakan tidak lulus</p>
+        {% endif %}
+
+
+      <div class="announcement-card mb-4">
+        <h5>🗓️ Jadwal Tes Ulang & Wawancara</h5>
+        <small>Diposting pada: 10 Oktober 2025</small>
+        <p class="mt-3">Bagi peserta yang belum lulus tahap pertama, akan diadakan tes ulang dan wawancara pada tanggal 18 Oktober 2025 pukul 08.00 di ruang aula utama.</p>
+      </div>
+
+      <div class="announcement-card mb-4">
+        <h5>📄 Dokumen yang Harus Dibawa Saat Daftar Ulang</h5>
+        <small>Diposting pada: 5 Oktober 2025</small>
+        <p class="mt-3">
+          Siswa yang lulus wajib membawa berkas berikut:
+          <ul>
+            <li>Fotokopi Kartu Keluarga</li>
+            <li>Fotokopi Akta Kelahiran</li>
+            <li>Ijazah Asli (untuk verifikasi)</li>
+            <li>Formulir Pendaftaran PPDB</li>
+          </ul>
+        </p>
+      </div>
+    </div>
+
+{% endblock %}  

@@ -1,0 +1,237 @@
+        :root {
+            --primary-color: #007BFF;
+            --secondary-color: #0056D2;
+            --accent-color: #C5FFF8;
+            --hover-color: #0064CC;
+            --text-light: #ffffff;
+            --page-bg: #C6E7FF;
+            --card-shadow: rgba(0,123,255,0.12);
+            --success: #28a745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(145deg, #e8f2ff 0%, #d0e4ff 100%);
+            min-height: 100vh;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* container utama - sangat simple */
+        .simple-ppdb {
+            max-width: 700px;
+            width: 100%;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px -10px rgba(0,80,180,0.25);
+            padding: 2rem;
+            border: 1px solid rgba(0,123,255,0.2);
+        }
+
+        /* header lulus ala PPDB */
+        .lulus-banner {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            margin: -2rem -2rem 2rem -2rem;
+            padding: 2.5rem 2rem 1.8rem 2rem;
+            border-radius: 40px 40px 30px 30px;
+            text-align: center;
+        }
+
+        .lulus-banner h1 {
+            font-weight: 800;
+            font-size: 3rem;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+
+        .lulus-banner h1 i {
+            background: var(--accent-color);
+            color: var(--secondary-color);
+            border-radius: 50%;
+            padding: 10px;
+            font-size: 2.5rem;
+            margin-right: 10px;
+        }
+
+        .no-peserta {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 60px;
+            font-weight: 500;
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* kartu identitas super simple */
+        .kartu-siswa {
+            background: #f6fbff;
+            border-radius: 30px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid white;
+            box-shadow: 0 4px 10px rgba(0,100,200,0.1);
+        }
+
+        .row-simple {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .avatar-simple {
+            width: 90px;
+            height: 90px;
+            background: var(--primary-color);
+            border-radius: 30px 10px 30px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 8px 0 #003d99;
+        }
+
+        .data-simple {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .data-simple p {
+            display: flex;
+            gap: 15px;
+            border-bottom: 1px dashed #b8daff;
+            padding-bottom: 6px;
+        }
+
+        .label-simple {
+            font-weight: 600;
+            color: var(--secondary-color);
+            min-width: 110px;
+        }
+
+        /* status lulus dengan stempel */
+        .status-lulus-ppdb {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: #e1f0ff;
+            border-radius: 60px;
+            padding: 1rem 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .stempel-besar {
+            background: var(--success);
+            color: white;
+            font-weight: 800;
+            font-size: 2rem;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            box-shadow: 0 4px 0 #1e7e34;
+        }
+
+        .tanggal-lulus {
+            font-size: 1.1rem;
+        }
+
+        /* nilai total saja */
+        .nilai-card {
+            background: var(--accent-color);
+            border-radius: 40px;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border: 3px solid white;
+        }
+
+        .nilai-total {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            line-height: 1;
+        }
+
+        .nilai-total small {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .label-nilai {
+            font-weight: 600;
+            color: #004080;
+            letter-spacing: 1px;
+        }
+
+        /* berkas simple */
+        .berkas-simple {
+            background: white;
+            border-radius: 30px;
+            padding: 1.5rem;
+            border: 2px solid var(--accent-color);
+            margin-top: 1.5rem;
+        }
+
+        .berkas-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .berkas-list li {
+            background: #f0f8ff;
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* tombol cetak */
+        .btn-cetak {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 14px 30px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            width: 100%;
+            margin-top: 2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #003a70;
+        }
+
+        .btn-cetak:hover {
+            background: var(--hover-color);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #002a50;
+        }
+
+        /* print style */
+        @media print {
+            body { background: white; padding: 0.2in; }
+            .simple-ppdb { box-shadow: none; border: 1px solid #ccc; }
+            .lulus-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .stempel-besar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .btn-cetak { display: none; }
+        }

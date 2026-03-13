@@ -1,0 +1,40 @@
+{% extends 'dashboard_admin.html' %}
+    {% block title %}Dashboard Admin{% endblock %}
+    {% block style %}
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+    {% endblock %}
+    {% block content %}
+    <div class="main-content">
+      <div class="welcome-card mb-4">
+        <h3 class="fw-bold">Selamat Datang, <span style="color: var(--primary-color)">Administrator!</span></h3>
+        <p>Kelola seluruh data pendaftaran, siswa, dan kelas dalam sistem <strong>PPDB Online</strong> dengan mudah dan cepat.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4 text-center">
+            <i class="bi bi-people-fill"></i>
+            <h5 class="mt-3">Total Siswa</h5>
+            <p class="text-muted mb-0">Jumlah seluruh siswa terdaftar</p>
+            <h3 class="mt-2">{{ total_pendaftar }}</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 text-center">
+            <i class="bi bi-file-earmark-check"></i>
+            <h5 class="mt-3">Pendaftar Baru</h5>
+            <p class="text-muted mb-0">Siswa yang baru mendaftar tahun ini</p>
+            <h3 class="mt-2">{{ total_tahun }}</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 text-center">
+            <i class="bi bi-building"></i>
+            <h5 class="mt-3">Kelas Aktif</h5>
+            <p class="text-muted mb-0">Jumlah kelas aktif saat ini</p>
+            <h3 class="mt-2">{{ total_kelas }}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endblock %}

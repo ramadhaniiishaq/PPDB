@@ -1,0 +1,52 @@
+{% extends "dashboard_siswa.html" %}
+{% block title %}Profil Siswa{% endblock %}
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+{% block content %}
+    <!-- Main Content -->
+     {% if user %}
+    <div class="main-content">
+      <div class="profile-card">
+        <div class="profile-header">
+                  {% if user.foto %}
+                  <img src="{{ url_for('static', filename='uploads/' + user.foto) }}" alt="Foto siswa">
+                  {% else %}
+                  <div class="no-photo">Tidak ada foto</div>
+                  {% endif %}
+          <h4 class="fw-bold text-primary">{{ user.nama }}</h4>
+          <p class="text-secondary">Siswa Kelas {{user.nama_kelas}}</p>
+        </div>
+
+        <div class="profile-info row mt-4">
+          <div class="col-md-6 mb-3">
+            <p class="info-label">NISN:</p>
+            <p class="info-value">{{ user.nisn }}</p>
+          </div>
+          <div class="col-md-6 mb-3">
+            <p class="info-label">Nama Lengkap:</p>
+            <p class="info-value">{{ user.nama }}</p>
+          </div>
+          <div class="col-md-6 mb-3">
+            <p class="info-label">Kelas:</p>
+            <p class="info-value">{{ user.nama_kelas }}</p>
+          </div>
+          <div class="col-md-6 mb-3">
+            <p class="info-label">Email:</p>
+            <p class="info-value">{{ user.email }}</p>
+          </div>
+          <div class="col-md-6 mb-3">
+            <p class="info-label">Tanggal Lahir:</p>
+            <p class="info-value">{{ user.tanggal_lahir }}</p>
+          </div>
+          <div class="col-md-6 mb-3">
+            <p class="info-label">Alamat:</p>
+            <p class="info-value">{{ user.alamat }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+      <p>Siswa tidak ditemukan.</p>
+    {% endif %}
+{% endblock %}

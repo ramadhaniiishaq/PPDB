@@ -1,0 +1,173 @@
+{% extends 'dashboard_admin.html' %}
+
+{% block style %}
+<link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+{% endblock %}
+
+{% block content %}
+
+<div class="main-content">
+
+<h3 class="page-title">
+<i class="bi bi-building me-2"></i>Data Kelas
+</h3>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h5 class="fw-bold text-secondary mb-0">Daftar Kelas Aktif</h5>
+
+<button class="btn btn-add" data-bs-toggle="modal" data-bs-target="#modalTambah">
+<i class="bi bi-plus-circle me-1"></i> Tambah Kelas
+</button>
+</div>
+
+<table class="table table-hover align-middle">
+
+<thead>
+<tr>
+<th>No</th>
+<th>Nama Kelas</th>
+<th width="150">Aksi</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for kelas in kelas %}
+
+<tr>
+
+<td>{{ loop.index }}</td>
+
+<td>{{kelas.nama_kelas}}</td>
+
+<td>
+
+<button class="btn btn-sm btn-edit"
+data-bs-toggle="modal"
+data-bs-target="#modalEdit{{kelas.id_kelas}}">
+<i class="bi bi-pencil-square"></i>
+</button>
+
+</td>
+
+</tr>
+
+
+<!-- MODAL EDIT -->
+<div class="modal fade" id="modalEdit{{kelas.id_kelas}}" tabindex="-1">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+<i class="bi bi-pencil-square me-2"></i>
+Edit Data Kelas
+</h5>
+
+<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+</div>
+
+<div class="modal-body">
+
+<form method="POST" action="{{ url_for('edit_kelas', id=kelas.id_kelas) }}">
+
+<div class="mb-3">
+
+<label class="form-label">Nama Kelas</label>
+
+<input
+type="text"
+class="form-control"
+name="kelas1"
+value="{{kelas.nama_kelas}}"
+required>
+
+</div>
+
+<button type="submit" class="btn btn-add w-100">
+
+Simpan Perubahan
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+
+<!-- MODAL TAMBAH KELAS -->
+
+<div class="modal fade" id="modalTambah" tabindex="-1">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+
+<i class="bi bi-plus-circle me-2"></i>
+
+Tambah Kelas Baru
+
+</h5>
+
+<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+</div>
+
+<div class="modal-body">
+
+<form action="{{url_for('tambah_kelas')}}" method="post">
+
+<div class="mb-3">
+
+<label class="form-label">Nama Kelas</label>
+
+<input
+type="text"
+class="form-control"
+placeholder="Contoh: X IPA 2"
+name="kelas"
+required>
+
+</div>
+
+<button type="submit" class="btn btn-add w-100">
+
+Simpan
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,525 @@
+/* static/css/style.css */
+
+/* Color variables centralized for entire app */
+:root{
+  --primary-color: #007BFF;
+  --secondary-color: #0056D2;
+  --accent-color: #C5FFF8;
+  --hover-color: #0064CC;
+  --text-light: #ffffff;
+  --page-bg: #C6E7FF;
+  --card-shadow: rgba(0,123,255,0.12);
+}
+
+/* Global body */
+body {
+  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--page-bg);
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+/* Sidebar shared */
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: linear-gradient(180deg, var(--secondary-color), var(--primary-color));
+  color: var(--text-light);
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding-top: 1rem;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar .logo {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.sidebar a {
+  display: block;
+  color: var(--text-light);
+  padding: 12px 20px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: var(--accent-color);
+  color: var(--secondary-color);
+  border-radius: 8px;
+  margin: 0 10px;
+}
+
+/* Logout button area */
+.logout-btn {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  text-align: center;
+}
+
+.logout-btn a,
+.logout-btn button {
+  background: var(--accent-color);
+  color: var(--secondary-color);
+  border-radius: 10px;
+  display: block;
+  padding: 10px;
+  width: 100%;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+  border: none;
+}
+
+.logout-btn a:hover,
+.logout-btn button:hover {
+  background: var(--hover-color);
+  color: var(--text-light);
+}
+
+/* Main content area */
+.main-content {
+  margin-left: 250px;
+  padding: 2rem;
+  width: 100%;
+  width: calc(100% - 250px);
+}
+
+.profile-card {
+  background: var(--accent-color);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+}
+
+.profile-header {
+  text-align: center;
+}
+
+.profile-header img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 4px solid var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.profile-info {
+  margin-top: 2rem;
+}
+
+.info-label {
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.info-value {
+  color: #333;
+}
+
+.announcement-card {
+  background: var(--accent-color);
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+.announcement-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.25);
+}
+
+.announcement-card h5 {
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+.announcement-card small {
+  color: gray;
+  }
+
+.announcement-card p {
+  color: #333;
+}
+
+.status-card {
+  background: var(--accent-color);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+}
+
+.status-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.status-header h3 {
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+.status-info {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.status-lulus {
+background: #28a745;
+  color: #fff;
+}
+
+.status-proses {
+  background: #ffc107;
+  color: #000;
+}
+
+.status-tidak {
+  background: #dc3545;
+color: #fff;
+}
+
+.info-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 3px 10px rgba(0, 123, 255, 0.1);
+  margin-top: 2rem;
+}
+
+.info-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 3px 10px rgba(0, 123, 255, 0.1);
+  margin-top: 2rem;
+}
+
+.info-section h5 {
+  color: var(--secondary-color);
+  font-weight: 600;
+}
+
+.info-section ul {
+  padding-left: 20px;
+}
+
+.exam-card {
+  background: var(--accent-color);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+}
+
+.exam-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.exam-header h3 {
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+.form-check-label {
+  color: #333;
+  font-weight: 500;
+}
+
+.btn-submit {
+  background: var(--secondary-color);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 20px;
+  transition: 0.3s;
+}
+
+.btn-submit:hover {
+  background: var(--hover-color);
+}
+
+.result-card {
+  display: none;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 3px 10px rgba(0, 123, 255, 0.1);
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.result-card h4 {
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.form-control {
+  border: 2px solid var(--secondary-color);
+  border-radius: 10px;
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+
+.btn-upload {
+  background: var(--secondary-color);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 20px;
+  transition: 0.3s;
+}
+
+.btn-upload:hover {
+  background: var(--hover-color);
+}
+
+.upload-card {
+  background: var(--accent-color);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+}
+
+.upload-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.upload-header h3 {
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+/* Cards */
+.card, .welcome-card, .announcement-card, .profile-card, .status-card, .upload-card, .exam-card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px var(--card-shadow);
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.1);
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card i {
+  font-size: 1rem;
+  color: var(--primary-color);
+}
+
+.card h5 {
+  color: var(--secondary-color);
+}
+
+.header-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.welcome-card, .announcement-card, .profile-card, .status-card, .upload-card, .exam-card {
+  background: var(--accent-color);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+  color: var(--secondary-color);
+}
+
+/* Typography helpers */
+.page-title, .title-section {
+  font-weight: 700;
+  color: var(--secondary-color);
+  margin-bottom: 1.5rem;
+}
+
+/* Table styling */
+.table {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+}
+
+.table thead {
+  background: var(--primary-color);
+  color: var(--text-light);
+}
+
+.table tbody tr:hover {
+  background-color: #e8f2ff;
+  transition: 0.3s;
+}
+
+/* Buttons common */
+.btn {
+  border-radius: 8px;
+}
+
+.btn-add {
+  background-color: var(--secondary-color);
+  color: var(--text-light);
+}
+
+.btn-add:hover {
+  background-color: var(--hover-color);
+}
+
+.btn-edit {
+  background-color: #ffc107;
+  color: #111;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+  color: var(--text-light);
+}
+
+.btn-view {
+  background-color: var(--secondary-color);
+  color: var(--text-light);
+}
+
+.btn-view:hover {
+  background-color: var(--hover-color);
+}
+
+.btn-accept {
+  background-color: #198754;
+  color: var(--text-light);
+  }
+
+.btn-accept:hover {
+  background-color: #157347;
+}
+
+.btn-reject {
+  background-color: #dc3545;
+  color: var(--text-light);
+}
+
+.btn-reject:hover {
+  background-color: #bb2d3b;
+}
+
+
+/* Modal */
+.modal-content {
+  border-radius: 15px;
+}
+
+.modal-header {
+  background: var(--primary-color);
+  color: var(--text-light);
+  }
+
+/* small helpers used across templates */
+.text-secondary {
+  color: var(--secondary-color) !important;
+}
+
+/* Forms */
+.form-label {
+  font-weight: 500;
+  color: var(--secondary-color);
+}
+
+.btn-save {
+  background-color: var(--secondary-color);
+  color: var(--text-light);
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.btn-save:hover {
+  background-color: var(--hover-color);
+}
+
+.alert-custom {
+  background-color: var(--accent-color);
+  color: var(--secondary-color);
+  border-radius: 10px;
+}
+
+
+
+/* responsive fallback */
+@media (max-width: 768px){
+  .sidebar { position: relative; width: 100%; height: auto; }
+  .main-content { margin-left: 0; padding: 1rem; }
+}
+
+.page-content {
+    max-width: 1100px;
+    margin-left: 260px; /* mengikuti lebar sidebar admin */
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .page-content {
+        margin-left: 0;
+    }
+}
+
+.register-card {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+        }
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4e73df, #1cc88a);
+};
+}

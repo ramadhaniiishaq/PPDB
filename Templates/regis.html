@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi Siswa PPDB</title>
+  <!-- Google Fonts Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/regis.css') }}">
+</head>
+<body>
+  <div class="login-card">
+    <!-- Logo -->
+    <div class="login-logo">
+      <i class="fas fa-graduation-cap"></i> PPDB
+    </div>
+    
+    <!-- Badge siswa (fixed, tanpa JS) -->
+    <div class="badge-wrapper">
+      <div class="siswa-badge">
+        <i class="fas fa-user-graduate"></i>
+        <span>Pendaftaran Siswa</span>
+      </div>
+    </div>
+
+    <!-- Form registrasi khusus siswa -->
+    <form action="{{url_for('register_siswa')}}" method="post" >
+      <!-- Nama lengkap -->
+      <label class="form-label" for="nama">Nama Lengkap</label>
+      <input type="text" class="form-control" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+
+      <!-- Email -->
+      <label class="form-label" for="email">Email</label>
+      <input type="email" class="form-control" id="email" name="email" placeholder="contoh@email.com" required>
+
+      <!-- Password -->
+      <label class="form-label" for="password">Kata Sandi</label>
+      <input type="password" class="form-control" id="password" name="password" placeholder="Minimal 6 karakter" required>
+
+      <!-- Tombol Daftar -->
+      <button type="submit" class="login-btn">
+        <i class="fas fa-user-plus"></i> Daftar sebagai Siswa
+      </button>
+
+    </form>
+        <div class="footer-text">
+        Sudah punya akun? <a href="{{url_for('siswa_login')}}">Masuk</a>
+        </div>
+  </div>
+</body>
+</html>

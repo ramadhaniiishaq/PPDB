@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelulusan PPDB - Portfolio Simple</title>
+    <!-- Font Poppins & Bootstrap Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lulus.css') }}">
+</head>
+<body>
+
+    <div class="main-content">
+    <div class="simple-ppdb">
+        <!-- header lulus (tanpa embel-embel) -->
+        {% if siswa %}
+        <div class="lulus-banner">
+            <h1>
+                <i class="bi bi-check-circle-fill"></i> LULUS
+            </h1>
+            <div class="no-peserta">
+                <i class="bi bi-upc-scan"></i> Nisn peserta: {{ siswa.nisn }} 
+            </div>
+        </div>
+
+        <!-- identitas siswa (minimal) -->
+        <div class="kartu-siswa">
+            <div class="row-simple">
+                <div class="avatar-simple">AR</div>
+                <div class="data-simple">
+                    <p><span class="label-simple">Nama lengkap</span> <span>{{siswa.nama}}</span></p>
+                    <p><span class="label-simple">Asal sekolah</span> <span>{{siswa.sekolah_asal}}</span></p>
+                    <p><span class="label-simple">Jurusan</span> <span>{{kelas.nama_kelas}}</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- status lulus + tanggal -->
+        <div class="status-lulus-ppdb">
+            <span class="stempel-besar"><i class="bi bi-check-lg"></i> {{siswa.status}}</span>
+            <span class="tanggal-lulus"><i class="bi bi-calendar3"></i> {{siswa.tanggal_lulus}}</span>
+        </div>
+
+        <!-- SATU-SATUNYA NILAI: NILAI TOTAL KESELURUHAN (tanpa rincian) -->
+        <div class="nilai-card">
+            <div class="label-nilai">NILAI AKHIR SELEKSI PPDB</div>
+            <div class="nilai-total">
+                {{siswa.nilai}} <small>/ 100</small>
+            </div>
+            <div style="font-weight: 500; color: #004c99;">(nilai gabungan seluruh komponen)</div>
+        </div>
+
+        <!-- pesan singkat opsional -->
+        <div style="background: #f0f9ff; border-radius: 30px; padding: 1rem 1.5rem; margin-top: 1.5rem; text-align: center; font-style: italic;">
+            "Terima kasih, siap mengikuti pendidikan lanjutan."
+        </div>
+
+        <!-- tombol cetak -->
+        <button class="btn-cetak" onclick="window.print()">
+            <i class="bi bi-printer-fill"></i> CETAK / SIMPAN PDF
+        </button>
+
+        <!-- watermark kecil -->
+        <div style="text-align: right; margin-top: 1rem; opacity: 0.3; font-size: 0.8rem;">
+            PPDB 2025 · portfolio kelulusan
+        </div>
+        {% else %}
+            <p>Data kelulusan tidak ditemukan.</p>
+        {% endif %}
+    </div>
+    </div>
+</body>
+</html>

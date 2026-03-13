@@ -1,0 +1,162 @@
+/* 🌈 Warna Segar untuk Aplikasi PPDB */
+      :root {
+        --primary-color: #007BFF;       /* Biru cerah segar */
+        --secondary-color: #0056D2;     /* Biru dalam untuk kontras */
+        --gradient-bg: linear-gradient(135deg, #007BFF, #0056D2);
+        --hover-color: #0064CC;
+        --card-bg: #C5FFF8;             /* 💠 Warna papan login diganti ke biru muda segar */
+        --page-bg: #f1f5ff;
+        --text-light: #ffffff;
+        --text-dark: #1a1a1a;
+      }
+
+      /* 🌟 Umum */
+      body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: var(--gradient-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+      }
+
+      .login-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 10px 30px rgba(0, 123, 255, 0.25);
+        transition: all 0.4s ease;
+      }
+
+      .login-logo {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--secondary-color);
+      }
+
+      p {
+        color: #444;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+
+      .form-control {
+        border-radius: 12px;
+        padding: 12px;
+        border: 1.5px solid #dce3f0;
+        transition: all 0.3s ease;
+      }
+
+      .form-control:focus {
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        border-color: var(--primary-color);
+      }
+
+      /* 🎯 Tombol */
+      .login-btn {
+        background: var(--gradient-bg);
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        color: var(--text-light);
+        transition: all 0.3s ease;
+      }
+
+      .login-btn:hover {
+        background: linear-gradient(135deg, #339CFF, #004FCC);
+        transform: translateY(-2px);
+      }
+
+      /* 💎 Pilihan Peran */
+      .role-selection {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .role-card {
+        background: #f9fbff;
+        border: 2px solid transparent;
+        border-radius: 20px;
+        width: 48%;
+        padding: 1.5rem 1rem;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .role-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-color);
+        box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3);
+      }
+
+      .role-card.active {
+        background: var(--gradient-bg);
+        color: var(--text-light);
+        box-shadow: 0 10px 30px rgba(0, 123, 255, 0.4);
+      }
+
+      .role-card h5 {
+        margin-top: 1rem;
+        font-weight: 600;
+      }
+
+      .role-card.active h5 {
+        color: var(--text-light);
+      }
+
+      .role-icon {
+        font-size: 2.8rem;
+        color: var(--primary-color);
+        transition: all 0.3s ease;
+      }
+
+      .role-card.active .role-icon {
+        color: var(--text-light);
+      }
+
+      /* 🌈 Efek Cahaya */
+      .role-card::after {
+        content: "";
+        position: absolute;
+        top: -100%;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 123, 255, 0.15);
+        transition: all 0.4s ease;
+      }
+
+      .role-card:hover::after {
+        top: 0;
+      }
+
+      /* 🔗 Link */
+      a {
+        color: var(--secondary-color);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      a:hover {
+        color: var(--hover-color);
+        text-decoration: underline;
+      }
+
+      /* ✨ Responsif */
+      @media (max-width: 576px) {
+        .role-selection {
+          flex-direction: column;
+        }
+        .role-card {
+          width: 100%;
+        }
+      }

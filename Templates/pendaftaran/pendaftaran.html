@@ -1,0 +1,155 @@
+{% extends "dashboard_siswa.html" %}
+
+{% block title %}Pendaftaran PPDB{% endblock %}
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="welcome-card mb-4">
+            <h3 class="fw-bold">Selamat Datang, <span style="color: var(--primary-color)">Siswa Baru!</span></h3>
+            <p>Selamat datang di sistem <strong>PPDB Online</strong>. Silakan periksa status pendaftaran Anda dan lengkapi data yang diperlukan.</p>
+        </div>
+
+<div class="row g-4">
+    {% if siswa %}
+                    <div class="col-md-3">
+                <div class="card" data-bs-toggle="modal" >
+                    <i class="bi bi-file-earmark-text"></i>
+                    <h5 class="mt-3">Formulir Pendaftaran</h5>
+                    <p class="text-muted mb-3">Isi data lengkap kamu di sini dan formulir ini hanya bisa diisi sekali.</p>
+                    <span>anda sudah mengisi formulir</span>
+                </div>
+            </div>
+            {% else %}
+            <!-- Formulir Pendaftaran Card - Klik untuk buka form -->
+            <div class="col-md-3">
+                <div class="card" data-bs-toggle="modal" data-bs-target="#formPendaftaranModal">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <h5 class="mt-3">Formulir Pendaftaran</h5>
+                    <p class="text-muted mb-3">Isi data lengkap kamu di sini dan formulir ini hanya bisa diisi sekali.</p>
+                    <span class="btn-card">Klik untuk mengisi</span>
+                </div>
+            </div>
+    {% endif %}
+    <div class="col-md-3">
+                <a href="{{url_for('status')}}" style="text-decoration: none;">
+                <div class="card">
+                    <i class="bi bi-clipboard-check"></i>
+                    <h5 class="mt-3">Status Pendaftaran</h5>
+                    <p class="text-muted mb-3">Lihat apakah kamu sudah diterima atau belum.</p>
+                </div>
+            </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FORM PENDAFTARAN SEDERHANA -->
+    <div class="modal fade" id="formPendaftaranModal" tabindex="-1" aria-labelledby="formPendaftaranModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="formPendaftaranModalLabel">
+                        <i class="bi bi-file-earmark-text me-2"></i>Formulir Pendaftaran PPDB
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formPendaftaran" action="{{url_for('daftar')}}" enctype="multipart/form-data" method="post">
+                        <!-- Data Pribadi -->
+                        <div class="section-title">
+                            <i class="bi bi-person-circle me-2"></i>Data Pribadi
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="nama" class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="nisn" class="form-label">NISN <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="nisn" name="nisn" placeholder="Masukkan NISN" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="tempat_lahir" class="form-label">Tempat Lahir <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="tempat_lahir" name="tempat_lahir" placeholder="Tempat lahir" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="tanggal_lahir" class="form-label">Tanggal Lahir <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="tanggal_lahir" name="tanggal_lahir" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="jk" class="form-label">Jenis Kelamin <span class="text-danger">*</span></label>
+                                <select class="form-select" id="jk" name="jk" required>
+                                    <option value="">Pilih jenis kelamin</option>
+                                    <option value="L">Laki-laki</option>
+                                    <option value="P">Perempuan</option>
+                                </select>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="mb-3">
+                            <label for="alamat" class="form-label">Alamat Lengkap <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="alamat" name="alamat" rows="2" placeholder="Masukkan alamat lengkap" required></textarea>
+                        </div>
+                        
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="no_hp" class="form-label">No. HP <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" id="no_hp" name="no_hp" placeholder="08123456789" required>
+                            </div>
+                        </div>
+
+                        <!-- Data Sekolah Asal -->
+                        <div class="section-title">
+                            <i class="bi bi-building me-2"></i>Data Sekolah Asal
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-8">
+                                <label for="sekolah_asal" class="form-label">Nama Sekolah Asal <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="sekolah_asal" name="sekolah_asal" placeholder="Nama sekolah" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Pilihan Jurusan -->
+                        <div class="section-title">
+                            <i class="bi bi-bookmark me-2"></i>Pilihan Jurusan
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="jurusan" class="form-label">Jurusan yang Dipilih <span class="text-danger">*</span></label>
+                            <select class="form-select" id="jurusan" name="jurusan" required>
+                                <option selected disabled>Pilih jurusan</option>
+                                {% for jurusan in kelas %}
+                                    <option value="{{ jurusan.id_kelas }}">{{ jurusan.nama_kelas }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="foto" class="form-label">foto</label>
+                            <input type="file" id="foto" name="foto" rows="3"  placeholder="tambahkan foto" accept="image/png,image/jpeg,image/jpg" required>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn-cancel" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn-submit" >Daftar Sekarang</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

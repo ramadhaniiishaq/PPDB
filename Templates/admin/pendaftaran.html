@@ -1,0 +1,345 @@
+{% extends 'dashboard_admin.html' %}
+{% block title %}Data Pendaftaran{% endblock %}
+{% block style %}
+<link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+<style>
+.modal-nilai .modal-content {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.modal-nilai .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px 15px 0 0;
+    padding: 20px;
+}
+.modal-nilai .modal-header .btn-close {
+    color: white;
+    filter: brightness(0) invert(1);
+}
+.modal-nilai .modal-body {
+    padding: 25px;
+}
+.modal-nilai .form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+}
+.modal-nilai .form-control {
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    padding: 10px 15px;
+    transition: all 0.3s;
+}
+.modal-nilai .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102,126,234,0.25);
+}
+.modal-nilai .btn-submit {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    width: 100%;
+    transition: transform 0.3s;
+}
+.modal-nilai .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+}
+.modal-nilai .info-siswa {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-left: 4px solid #667eea;
+}
+.modal-nilai .info-siswa p {
+    margin-bottom: 8px;
+    color: #6c757d;
+}
+.modal-nilai .info-siswa strong {
+    color: #495057;
+    min-width: 120px;
+    display: inline-block;
+}
+
+/* Modal Tolak */
+.modal-tolak .modal-content {
+    border-radius: 15px;
+    border: none;
+}
+.modal-tolak .modal-header {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    color: white;
+    border-radius: 15px 15px 0 0;
+}
+.modal-tolak .btn-tolak {
+    background: #ff9800;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+.modal-tolak .btn-tolak:hover {
+    background: #f57c00;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255,152,0,0.3);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <h3 class="page-title"><i class="bi bi-journal-text me-2"></i>Data Pendaftaran</h3>
+
+    <div class="card p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold text-secondary mb-0">Daftar Pendaftar Baru</h5>
+            <div class="input-group w-25">
+                <input type="text" class="form-control" id="searchInput" onkeyup="cariNama()" placeholder="Cari nama...">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle" id="tabelData">
+            <thead class="table-light">
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>NISN</th>
+                    <th>Jurusan</th>
+                    <th>Sekolah Asal</th>
+                    <th>No HP</th>
+                    <th>Alamat</th>
+                    <th>Tanggal Lahir</th>
+                    <th>Tempat Lahir</th>
+                    <th>Tanggal Daftar</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pendaftaran in siswa %}
+                <tr>
+                    <td>{{loop.index}}</td>
+                    <td>{{pendaftaran.nama}}</td>
+                    <td>{{pendaftaran.nisn}}</td>
+                    <td>{{pendaftaran.nama_kelas}}</td>
+                    <td>{{pendaftaran.sekolah_asal}}</td>
+                    <td>{{pendaftaran.no_hp}}</td>
+                    <td>{{pendaftaran.alamat}}</td>
+                    <td>{{pendaftaran.tanggal_lahir}}</td>
+                    <td>{{pendaftaran.tempat_lahir}}</td>
+                    <td>{{pendaftaran.tanggal}}</td>
+                    <td>
+                        {% if pendaftaran.status == 'diproses' %}
+                        <span class="badge bg-warning text-dark">Menunggu Verifikasi</span>
+                        {% elif pendaftaran.status == 'selesai' %}
+                        <span class="badge bg-success">Diterima</span>
+                        {% elif pendaftaran.status == 'lulus' %}
+                        <span class="badge bg-info">Lulus</span>
+                        {% elif pendaftaran.status == 'tolak' %}
+                        <span class="badge bg-danger">Ditolak</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <form method="post" action="{{ url_for('diterima', id=pendaftaran.id_pendaftaran) }}" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success" title="Terima" {% if pendaftaran.status == 'lulus' or pendaftaran.status == 'selesai' or pendaftaran.status == 'ditolak' %}disabled{% endif %}>
+                                    <i class="bi bi-check-circle"></i>
+                                </button>
+                            </form>
+                            
+                            {% if pendaftaran.status == 'selesai' %}
+                            <button type="button" class="btn btn-sm btn-primary" 
+                                    onclick="openNilaiModal('{{pendaftaran.id_pendaftaran}}', '{{pendaftaran.nama}}', '{{pendaftaran.nama_kelas}}')" 
+                                    title="Input Nilai Kelulusan">
+                                <i class="bi bi-award"></i>
+                            </button>
+                            {% else %}
+                            <button type="button" class="btn btn-sm btn-secondary" disabled title="Terima dulu siswa sebelum input nilai">
+                                <i class="bi bi-award"></i>
+                            </button>
+                            {% endif %}
+                            
+                            <button type="button" class="btn btn-sm btn-danger" 
+                                    onclick="openTolakModal('{{pendaftaran.id_pendaftaran}}', '{{pendaftaran.nama}}')" 
+                                    title="Tolak Pendaftaran"
+                                    {% if pendaftaran.status == 'lulus' or pendaftaran.status == 'selesai' or pendaftaran.status == 'ditolak' %}disabled{% endif %}>
+                                <i class="bi bi-x-circle"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Input Nilai Kelulusan -->
+<div class="modal fade modal-nilai" id="nilaiModal" tabindex="-1" aria-labelledby="nilaiModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="nilaiModalLabel">
+                    <i class="bi bi-award me-2"></i>Form Input Nilai Kelulusan
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="info-siswa">
+                    <p><strong>ID Pendaftaran:</strong> <span id="infoId" class="fw-bold text-primary"></span></p>
+                    <p><strong>Nama Siswa:</strong> <span id="infoNama" class="fw-bold"></span></p>
+                    <p><strong>Jurusan:</strong> <span id="infoJurusan" class="fw-bold"></span></p>
+                </div>
+                
+                <form id="formNilai" method="post" action="">
+                    <input type="hidden" name="id_pendaftaran" id="idPendaftaran">
+                    
+                    <div class="mb-4">
+                        <label for="nilai" class="form-label">
+                            <i class="bi bi-123 me-2"></i>Nilai Kelulusan
+                        </label>
+                        <div class="input-group">
+                            <input type="number" class="form-control form-control-lg" id="nilai" name="nilai" 
+                                   min="0" max="100" step="0.01" required 
+                                   placeholder="Masukkan nilai kelulusan (0-100)">
+                            <span class="input-group-text">Poin</span>
+                        </div>
+                        <div class="form-text text-muted mt-2">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Nilai minimal kelulusan adalah 70
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-submit btn-lg">
+                            <i class="bi bi-save me-2"></i>Simpan Nilai & Luluskan
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x-circle me-2"></i>Batal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Tolak Pendaftaran -->
+<div class="modal fade modal-tolak" id="tolakModal" tabindex="-1" aria-labelledby="tolakModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tolakModalLabel">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Konfirmasi Tolak Pendaftaran
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-4">
+                    <i class="bi bi-x-octagon text-warning" style="font-size: 4rem;"></i>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>Perhatian!</strong> Siswa yang ditolak tidak dapat mengikuti proses seleksi selanjutnya.
+                </div>
+                
+                <div class="info-siswa mb-4">
+                    <p><strong>ID Pendaftaran:</strong> <span id="tolakId" class="fw-bold"></span></p>
+                    <p><strong>Nama Siswa:</strong> <span id="tolakNama" class="fw-bold"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+function cariNama() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let rows = document.querySelectorAll("#tabelData tbody tr");
+
+    rows.forEach(row => {
+        let nama = row.cells[1].textContent.toLowerCase();
+        if (nama.includes(input)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    });
+}
+
+function openNilaiModal(id, nama, jurusan) {
+    // Set data siswa ke modal
+    document.getElementById('infoId').textContent = id;
+    document.getElementById('infoNama').textContent = nama;
+    document.getElementById('infoJurusan').textContent = jurusan;
+    document.getElementById('idPendaftaran').value = id;
+    
+    // Set action form ke route lulusan dengan id yang sesuai
+    document.getElementById('formNilai').action = "{{ url_for('lulusan', id=0) }}".replace('0', id);
+    
+    // Reset form
+    document.getElementById('formNilai').reset();
+    
+    // Tampilkan modal
+    var modal = new bootstrap.Modal(document.getElementById('nilaiModal'));
+    modal.show();
+}
+
+function openTolakModal(id, nama) {
+    // Set data siswa ke modal tolak
+    document.getElementById('tolakId').textContent = id;
+    document.getElementById('tolakNama').textContent = nama;
+    
+    // Set action form ke route tolak dengan id yang sesuai
+    document.getElementById('formTolak').action = "{{ url_for('tolak_pendaftaran', id=0) }}".replace('0', id);
+    
+    // Reset form
+    document.getElementById('formTolak').reset();
+    
+    // Tampilkan modal
+    var modal = new bootstrap.Modal(document.getElementById('tolakModal'));
+    modal.show();
+}
+
+// Validasi form nilai sebelum submit
+document.getElementById('formNilai')?.addEventListener('submit', function(e) {
+    let nilai = parseFloat(document.getElementById('nilai').value);
+    
+    // Validasi rentang nilai
+    if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+        e.preventDefault();
+        alert('Nilai harus berada dalam rentang 0 - 100');
+        return false;
+    }
+    
+    // Peringatan jika nilai di bawah standar kelulusan
+    if (nilai < 70) {
+        if (!confirm('Nilai di bawah 70. Siswa ini akan dinyatakan TIDAK LULUS? Lanjutkan?')) {
+            e.preventDefault();
+            return false;
+        }
+    } else {
+        // Konfirmasi sebelum submit
+        if (!confirm('Apakah Anda yakin ingin meluluskan siswa ini dengan nilai ' + nilai + '?')) {
+            e.preventDefault();
+            return false;
+        }
+    }
+});
+
+</script>
+{% endblock %}

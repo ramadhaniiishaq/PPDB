@@ -1,0 +1,48 @@
+    {% extends 'login.html' %}
+    {% block title %}Login Admin{% endblock %}
+    {% block content %}
+    
+    <div class="login-card text-center">
+            <div class="login-logo mb-3">🏫 PPDB Online</div>
+            <p class="mb-4">Silakan pilih peran Anda dan masuk ke sistem</p>
+
+            <!-- Pilihan Peran -->
+            <div class="role-selection mb-4">
+                <div class="role-card active" id="adminCard" onclick="selectRole('admin')">
+                <i class="bi bi-person-gear role-icon"></i>
+                <h5>Admin</h5>
+                </div>
+                
+                <a href="{{url_for('siswa_login')}}" class="role-card" id="siswaCard" onclick="selectRole('siswa')">
+                <i class="bi bi-person-badge role-icon"></i>
+                <h5>Siswa</h5>
+                </a>
+            </div>
+
+            <!-- Form Login -->
+            <form id="loginForm" action="{{url_for('login_admin')}}" method="POST">
+    <input type="hidden" name="role" id="roleInput" value="admin">
+
+    <div class="mb-3 text-start">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="Masukkan email" required>
+    </div>
+
+    <div class="mb-4 text-start">
+        <label for="password" class="form-label">Kata Sandi</label>
+        <input type="password" class="form-control" id="password" name="password" placeholder="Masukkan kata sandi" required>
+    </div>
+
+    <button type="submit" class="btn login-btn w-100 py-2">Masuk Sekarang</button>
+
+    <div class="text-center mt-3 d-none" >
+        <small>
+        <a href="#">Registrasi dulu sebelum login</a>
+        </small>
+    </div>
+
+    </form>
+            </div>
+        </div>
+        </div>
+{% endblock %}
